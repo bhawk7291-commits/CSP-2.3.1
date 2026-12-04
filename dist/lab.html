@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <title>CyphPlus | CSP 2.1.2</title>
+  <link rel="icon" href="data:,">
+  <script src="./lab.js" defer></script>
+  <style>
+    :root { color-scheme: dark; background: #000; color: #f4f4f4; font: 16px/1.55 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; text-underline-offset: .25em; }
+    header { border-bottom: 1px solid #303030; }
+    .shell { width: min(100% - 32px, 1060px); margin: auto; }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 17px 0; font-size: .9375rem; }
+    main { padding: 38px 0 42px; }
+    h1 { font-size: clamp(2.7rem, 7.5vw, 5.2rem); line-height: 1; letter-spacing: -.075em; margin: 0; }
+    .intro { margin: 16px 0 26px; color: #bdbdbd; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; }
+    section { min-width: 0; border: 1px solid #353535; border-radius: 12px; padding: 18px; background: #101010; }
+    h2 { margin: 0 0 8px; font-size: 1.25rem; letter-spacing: -.025em; }
+    p { margin: 0 0 13px; color: #c4c4c4; }
+    p:last-child { margin-bottom: 0; }
+    label { display: block; margin: 12px 0 6px; font-weight: 600; }
+    textarea {
+      display: block; width: 100%; min-height: 64px; padding: 9px;
+      color: #eee; background: #070707; border: 1px solid #464646; border-radius: 6px;
+      resize: vertical; font: .9375rem/1.5 ui-monospace, monospace;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button {
+      min-height: 42px; padding: 6px 11px; border: 1px solid #626262; border-radius: 6px;
+      background: #161616; color: #eee; font: 600 .875rem system-ui, sans-serif; cursor: pointer;
+    }
+    button:first-child { background: #eee; color: #111; }
+    button:disabled { opacity: .55; cursor: default; }
+    button:hover:enabled { box-shadow: inset 0 0 0 1px currentColor; }
+    :focus-visible { outline: 2px solid #eee; outline-offset: 3px; }
+    .status { margin-top: 10px; min-height: 1.55em; font-size: .875rem; }
+    .notes { margin-top: 14px; }
+    .notes p { max-width: 76ch; }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><nav class="shell" aria-label="Project">
+    <a href="./">CyphPlus encoder</a>
+    <a href="./csp-2.1.2.md" download>Download evidence guide</a>
+  </nav></header>
+  <main class="shell">
+    <h1>Keep It Confidential</h1>
+    <p class="intro">AP CSP 2.1.2 practice lab. Try two ways to represent a message, then record your own results.</p>
+    <div class="grid">
+      <section aria-labelledby="rsa-title">
+        <h2 id="rsa-title">Public-key encryption</h2>
+        <p>Generate a temporary RSA key pair in this browser. The public key encrypts the message and the private key decrypts it.</p>
+        <label for="rsa-message">Practice message</label>
+        <textarea id="rsa-message" aria-describedby="rsa-limit">cat!</textarea>
+        <p id="rsa-limit">Use a short message of up to 190 UTF-8 bytes.</p>
+        <div class="actions">
+          <button id="encrypt" type="button">Encrypt with public key</button>
+          <button id="decrypt" type="button" disabled>Decrypt with private key</button>
+        </div>
+        <p class="status" id="rsa-status" role="status"></p>
+        <label for="ciphertext">Ciphertext (Base64)</label>
+        <textarea id="ciphertext" readonly></textarea>
+        <label for="recovered">Recovered message</label>
+        <textarea id="recovered" readonly></textarea>
+      </section>
+      <section aria-labelledby="binary-title">
+        <h2 id="binary-title">Binary representation</h2>
+        <p>Show the UTF-8 bytes of your message as groups of eight bits. Anyone can decode these bits without a key.</p>
+        <label for="binary-message">Practice message</label>
+        <textarea id="binary-message">cat!</textarea>
+        <div class="actions"><button id="binary-run" type="button">Show binary</button></div>
+        <label for="binary-output">Binary output</label>
+        <textarea id="binary-output" readonly></textarea>
+      </section>
+    </div>
+    <section class="notes" aria-labelledby="trust-title">
+      <h2 id="trust-title">Certificate authorities</h2>
+      <p>A certificate authority checks a claim of identity or control and signs a certificate that binds the verified identity or domain to a public key. A browser checks the certificate chain against trusted roots. In this course, follow your teacher’s certificate exercise and record the evidence requested for step 26.</p>
+    </section>
+  </main>
+</body>
+</html>
